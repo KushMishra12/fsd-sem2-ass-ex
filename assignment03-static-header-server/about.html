@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Assignment 3 Node.js Server</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1.5rem; color: #1f2937; line-height: 1.6; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; background: #f9fafb; }
+    a { color: #2563eb; text-decoration: none; font-weight: 600; margin-right: 1rem; }
+    a:hover { text-decoration: underline; }
+    code { background: #e5e7eb; padding: 0.12rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <nav style="margin-bottom: 1rem;">
+    <a href="/">Home (Text)</a>
+    <a href="/about">About (HTML)</a>
+    <a href="/info">Info (JSON)</a>
+  </nav>
+  <div class="card">
+    <h1>About This Server</h1>
+    <p>This HTML page is served using Node.js's built-in <code>http.createServer()</code> and <code>fs.readFile()</code> modules with custom response headers:</p>
+    <ul>
+      <li><code>Content-Type: text/html; charset=utf-8</code></li>
+      <li><code>Cache-Control: public, max-age=60</code></li>
+      <li><code>X-Server-Name: FSD-Assignment-3-Server</code></li>
+      <li><code>X-Route-Type: html-file</code></li>
+    </ul>
+  </div>
+</body>
+</html>

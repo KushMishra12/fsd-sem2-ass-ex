@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📚</div>
+        <div>
+          <h1>Central Library</h1>
+          <p>Book Inventory &amp; Circulation Manager</p>
+        </div>
+      </div>
+      <div class="stats" aria-label="Library summary">
+        <div class="stat-pill"><span id="statTotal">0</span> Total</div>
+        <div class="stat-pill stat-ok"><span id="statAvailable">0</span> Available</div>
+        <div class="stat-pill stat-warn"><span id="statIssued">0</span> Issued</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card form-card" aria-labelledby="formHeading">
+      <h2 id="formHeading">Add New Book</h2>
+      <form id="bookForm">
+        <input type="hidden" id="bookId" />
+
+        <div class="field">
+          <label for="title">Book Title *</label>
+          <input type="text" id="title" placeholder="e.g., You Don't Know JS" required />
+        </div>
+
+        <div class="field">
+          <label for="author">Author *</label>
+          <input type="text" id="author" placeholder="e.g., Kyle Simpson" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" placeholder="e.g., Programming" />
+          </div>
+          <div class="field">
+            <label for="year">Year</label>
+            <input type="number" id="year" min="1000" max="2100" placeholder="2024" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" placeholder="978-..." />
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="Available">Available</option>
+              <option value="Issued">Issued</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Book</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card" aria-labelledby="listHeading">
+      <div class="list-header">
+        <h2 id="listHeading">Book Collection</h2>
+        <div class="filters">
+          <input type="search" id="searchInput" placeholder="Search title, author, genre..." />
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="ALL">All Status</option>
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Genre</th>
+              <th>Year</th>
+              <th>Status</th>
+              <th class="text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty-state hidden">No books match your search.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

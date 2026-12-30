@@ -1,0 +1,14 @@
+{
+  "name": "assignment05-student-mongodb-api",
+  "version": "1.0.0",
+  "description": "Assignment 5: Persistent Student Records REST API using Node.js, Express, and MongoDB (Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.10.1"
+  }
+}

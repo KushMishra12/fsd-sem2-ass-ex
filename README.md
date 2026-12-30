@@ -1,6 +1,6 @@
 # FSD Semester 2 — Assignments & Experiments (`fsd-sem2-ass-ex`)
 
-A clean, runnable collection of all **10 Full Stack Development (Semester 2)** lab experiments covering Node.js core modules, HTTP servers, GraphQL, Express.js, MongoDB, Mongoose REST APIs, and Git/GitHub best practices.
+A clean, runnable collection of all **10 Full Stack Development (Semester 2)** lab experiments and **5 Assignments** covering Node.js core modules, HTTP servers, GraphQL, Express.js, frontend-backend integration, MongoDB, Mongoose REST APIs, and Git/GitHub best practices.
 
 ---
 
@@ -8,6 +8,26 @@ A clean, runnable collection of all **10 Full Stack Development (Semester 2)** l
 
 ```text
 fsd-sem2-ass-ex/
+├── assignment01-product-rest-api/       # Assignment 1: Product Management REST API
+│   └── server.js
+├── assignment02-library-management-system/ # Assignment 2: Full-stack Library Manager
+│   ├── server.js
+│   └── public/ (index.html, styles.css, app.js)
+├── assignment03-static-header-server/   # Assignment 3: Static File & Custom Header Server
+│   ├── server.js
+│   └── about.html
+├── assignment04-railway-graphql-api/    # Assignment 4: Railway Ticket Booking GraphQL API
+│   └── server.js
+├── assignment05-student-mongodb-api/    # Assignment 5: Student Records REST API (MongoDB)
+│   ├── config/db.js
+│   ├── models/Student.js
+│   ├── controllers/studentController.js
+│   ├── routes/studentRoutes.js
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   ├── README.md
+│   └── server.js
 ├── exp01-events-and-event-loop/
 │   ├── 1-custom-emitter.js       # Custom EventEmitter ("greet" & "exit")
 │   ├── 2-dom-like-events.js      # DOM-like event simulation in Node.js
@@ -146,6 +166,67 @@ curl -X PUT http://localhost:5000/students/<STUDENT_ID> \
 # Delete a student by ID
 curl -X DELETE http://localhost:5000/students/<STUDENT_ID>
 ```
+
+---
+
+## List of Assignments & How to Run
+
+| Assignment | Topic | Command | Port |
+| ---------- | ----- | ------- | ---- |
+| **1** | Product Management REST API (`GET`, `POST`, `PUT`, `DELETE`, filter by category) | `npm run assign1` | `http://localhost:5001` |
+| **2** | Library Management System (HTML/CSS/JS frontend + Express CRUD backend) | `npm run assign2` | `http://localhost:5002` |
+| **3** | Static File & Custom Header Server (`/` text, `/about` HTML, `/info` JSON, `/*` 404) | `npm run assign3` | `http://localhost:3000` |
+| **4** | Railway Ticket Booking GraphQL API (nested types, `SeatClass` enum, PNR booking/cancel) | `npm run assign4` | `http://localhost:5004/graphql` |
+| **5** | Student Records REST API with MongoDB/Mongoose (`?minAge`, `$set`, ObjectId & duplicate email validation) | `npm run assign5` | `http://localhost:5005` |
+
+### Assignment 4 — Sample GraphQL Queries & Mutations
+
+Open `http://localhost:5004/graphql`:
+
+```graphql
+# Search trains by route
+query {
+  searchTrains(source: "Mumbai", destination: "Delhi") {
+    id
+    trainNumber
+    name
+    availableSeats
+  }
+}
+
+# Book a ticket (decrements availableSeats)
+mutation {
+  bookTicket(input: { trainId: "1", passengerId: "2", seatClass: AC_2 }) {
+    pnr
+    status
+    seatClass
+    train { name availableSeats }
+    passenger { name }
+  }
+}
+
+# Fetch booking by PNR with nested details
+query {
+  bookingByPNR(pnr: "PNR100001") {
+    pnr
+    status
+    seatClass
+    train { trainNumber name source destination }
+    passenger { name age }
+  }
+}
+
+# Cancel a ticket (restores availableSeats)
+mutation {
+  cancelTicket(pnr: "PNR100001") {
+    pnr
+    status
+    train { name availableSeats }
+  }
+}
+```
+
+See [assignment05-student-mongodb-api/README.md](assignment05-student-mongodb-api/README.md) for Assignment 5 setup and `curl` examples.
 
 ---
 

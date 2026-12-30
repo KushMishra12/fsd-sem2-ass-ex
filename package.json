@@ -15,6 +15,11 @@
     "exp7": "node exp07-mongodb-setup/setup.js",
     "exp8": "node exp08-mongodb-crud/crud.js",
     "exp9": "node exp09-express-mongodb-api/server.js",
+    "assign1": "node assignment01-product-rest-api/server.js",
+    "assign2": "node assignment02-library-management-system/server.js",
+    "assign3": "node assignment03-static-header-server/server.js",
+    "assign4": "node assignment04-railway-graphql-api/server.js",
+    "assign5": "node assignment05-student-mongodb-api/server.js",
     "start": "node exp09-express-mongodb-api/server.js"
   },
   "keywords": [
