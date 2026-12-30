@@ -1,0 +1,40 @@
+{
+  "name": "fsd-sem2-ass-ex",
+  "version": "1.0.0",
+  "description": "Full Stack Development Semester 2 - Assignments and Experiments (Exp 1 to 10)",
+  "main": "exp09-express-mongodb-api/server.js",
+  "scripts": {
+    "exp1:emitter": "node exp01-events-and-event-loop/1-custom-emitter.js",
+    "exp1:dom": "node exp01-events-and-event-loop/2-dom-like-events.js",
+    "exp1:loop": "node exp01-events-and-event-loop/3-event-loop.js",
+    "exp2": "node exp02-fs-crud/fs-crud.js",
+    "exp3": "node exp03-http-server/server.js",
+    "exp4": "node exp04-graphql-api/server.js",
+    "exp5": "node exp05-node-crud-routes/server.js",
+    "exp6": "node exp06-express-html-fs/server.js",
+    "exp7": "node exp07-mongodb-setup/setup.js",
+    "exp8": "node exp08-mongodb-crud/crud.js",
+    "exp9": "node exp09-express-mongodb-api/server.js",
+    "start": "node exp09-express-mongodb-api/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "graphql",
+    "rest-api",
+    "fsd"
+  ],
+  "author": "KUSH MISHRA",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.10.1",
+    "mongodb": "^6.13.0",
+    "mongoose": "^8.10.1"
+  }
+}
